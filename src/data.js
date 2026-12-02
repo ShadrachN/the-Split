@@ -1,11 +1,12 @@
 // The events you can track.
 // "time" events: a smaller number is better.
 // "distance" events: a bigger number is better.
+// windLimited: marks with more than 2.0 m/s tailwind are wind-aided.
 export const events = [
-  { id: '100m', name: '100m', type: 'time', hint: 'Seconds, like 12.41' },
+  { id: '100m', name: '100m', type: 'time', windLimited: true, hint: 'Seconds, like 12.41' },
   { id: '400m', name: '400m', type: 'time', hint: 'Seconds or minutes:seconds, like 58.20 or 1:02.40' },
   { id: '1600m', name: '1600m', type: 'time', hint: 'Minutes:seconds, like 5:12.30' },
-  { id: 'long-jump', name: 'Long jump', type: 'distance', hint: 'Meters, like 6.45' },
+  { id: 'long-jump', name: 'Long jump', type: 'distance', windLimited: true, hint: 'Meters, like 6.45' },
   { id: 'shot-put', name: 'Shot put', type: 'distance', hint: 'Meters, like 13.20' },
 ]
 

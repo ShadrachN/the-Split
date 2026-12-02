@@ -1,16 +1,18 @@
 import { formatMark, formatDate } from '../data.js'
 
 // Table of every result, newest first. The PR row is bold.
-export default function ResultsList({ event, results, prId }) {
+export default function ResultsList({ event, results, prId, onDelete }) {
   const newestFirst = [...results].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <table className="results">
+      <caption className="visually-hidden">{event.name} results, newest first</caption>
       <thead>
         <tr>
           <th>Date</th>
           <th>Meet</th>
           <th>Mark</th>
+          <th><span className="visually-hidden">Delete</span></th>
         </tr>
       </thead>
       <tbody>
@@ -21,6 +23,16 @@ export default function ResultsList({ event, results, prId }) {
             <td>
               {formatMark(event, result.value)}
               {result.id === prId && <span className="badge">PR</span>}
+            </td>
+            <td className="actions">
+              <button
+                type="button"
+                className="button secondary small"
+                onClick={() => onDelete(result)}
+                aria-label={`Delete ${formatMark(event, result.value)} from ${result.meet}, ${formatDate(result.date)}`}
+              >
+                Delete
+              </button>
             </td>
           </tr>
         ))}

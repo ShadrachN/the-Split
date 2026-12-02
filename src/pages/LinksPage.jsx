@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import usePageTitle from '../usePageTitle.js'
 
 // The official results sites we accept links from.
 const sites = [
@@ -16,7 +18,8 @@ function getSiteName(link) {
   return null
 }
 
-export default function LinksPage({ links, addLink, removeLink }) {
+export default function LinksPage({ links, addLink, removeLink, user }) {
+  usePageTitle('Official results')
   const [url, setUrl] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
@@ -41,6 +44,14 @@ export default function LinksPage({ links, addLink, removeLink }) {
     <div className="narrow">
       <h1>Official results</h1>
       <p>Save links to your official profiles so you can check your results against them.</p>
+      {user ? (
+        <p className="hint">These links are saved to {user.name}'s profile.</p>
+      ) : (
+        <p className="hint">
+          You're a guest. <Link to="/sign-up">Sign up</Link> or <Link to="/sign-in">sign in</Link> to
+          save these links to your own profile.
+        </p>
+      )}
 
       <div className="card">
         <h2>Saved links</h2>
@@ -49,7 +60,8 @@ export default function LinksPage({ links, addLink, removeLink }) {
           {links.map((link) => (
             <li key={link.id}>
               <a href={link.url} target="_blank" rel="noreferrer">View on {link.site}</a>
-              <button className="button secondary" onClick={() => removeLink(link.id)}>
+              <button className="button secondary" onClick={() => removeLink(link.id)}
+                aria-label={`Remove ${link.site} link`}>
                 Remove
               </button>
             </li>
@@ -63,8 +75,10 @@ export default function LinksPage({ links, addLink, removeLink }) {
         <label htmlFor="url">Profile link</label>
         <p className="hint">From TFRRS, MileSplit or Athletic.net</p>
         <input id="url" type="url" placeholder="https://" value={url}
-          onChange={(e) => setUrl(e.target.value)} />
-        {error && <p className="error" role="alert">Error: {error}</p>}
+          onChange={(e) => setUrl(e.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'url-error' : undefined} />
+        {error && <p className="error" id="url-error" role="alert">Error: {error}</p>}
 
         <div className="button-row">
           <button type="submit" className="button">Add link</button>

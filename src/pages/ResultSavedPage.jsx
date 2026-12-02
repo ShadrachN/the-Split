@@ -1,6 +1,8 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getEvent, getPR, isBetter, formatMark, sortBestFirst } from '../data.js'
 import BibCard from '../components/BibCard.jsx'
+import MeetWeather from '../components/MeetWeather.jsx'
+import usePageTitle from '../usePageTitle.js'
 import NotFoundPage from './NotFoundPage.jsx'
 
 // Shown right after saving. Tells you if it was a new PR or not.
@@ -8,16 +10,17 @@ export default function ResultSavedPage({ results }) {
   const { eventId } = useParams()
   const [searchParams] = useSearchParams()
   const event = getEvent(eventId)
-  if (!event) return <NotFoundPage />
-
-  const eventResults = results.filter((r) => r.eventId === event.id)
+  const eventResults = event ? results.filter((r) => r.eventId === event.id) : []
   const result = eventResults.find((r) => String(r.id) === searchParams.get('result'))
+  usePageTitle(result ? 'Result saved' : 'Result not found')
+
+  if (!event) return <NotFoundPage />
 
   if (!result) {
     return (
       <div className="card">
         <h1>Result not found</h1>
-        <p>Results are only kept while the page is open.</p>
+        <p>This result may have been saved in another browser or cleared.</p>
         <Link to={`/events/${event.id}`} className="button">Back to {event.name}</Link>
       </div>
     )
@@ -59,6 +62,10 @@ export default function ResultSavedPage({ results }) {
       )}
 
       <p className="message">{message}</p>
+
+      {result.city && (
+        <MeetWeather city={result.city} date={result.date} windLimited={event.windLimited} />
+      )}
 
       <div className="button-row">
         <Link to={`/events/${event.id}`} className="button">See {event.name} results</Link>

@@ -28,8 +28,10 @@ export default function ProgressChart({ event, results, prId }) {
 
   return (
     <div className="chart">
-      <svg viewBox={`0 0 ${width} ${height}`}>
-        <polyline points={linePoints} className="chart-line" />
+      <svg viewBox={`0 0 ${width} ${height}`} role="img"
+        aria-label={`${event.name} season progress: ` +
+          sorted.map((r) => `${formatDate(r.date)} ${formatMark(event, r.value)}`).join(', ')}>
+        <polyline points={linePoints} className="chart-line" pathLength="1" />
         {sorted.map((result, i) => (
           <g key={result.id}>
             <circle
